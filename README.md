@@ -3,14 +3,17 @@
 Turns an event brief into approved campaigns for the fictional Connected University. **Launch is simulated**: no ad platform is contacted.
 
 ## Setup (Node 20.6+, MongoDB)
-Copy `server/.env.example` to `server/.env` and fill it in, then run in two terminals:
+Run from the project root in PowerShell:
 
 ```powershell
-cd server
-npm install; npm run dev
-cd client        # second terminal, from project root
-npm install; npm run dev
+Copy-Item server/.env.example server/.env   # then fill in the values
+npm --prefix server install
+npm --prefix client install
+npm --prefix server run dev
+npm --prefix client run dev                  # in a second terminal
 ```
+
+Open http://localhost:5173.
 
 | Variable | Where | Purpose |
 |---|---|---|
@@ -43,8 +46,13 @@ React + Vite + Tailwind  --JWT/REST-->  Express  -->  MongoDB
 - Re-approving a plan discards old drafts and approvals.
 - Budget weights and costs per registration are illustrative assumptions.
 
-## Limitations and next steps
-No LLM provider yet (interface is ready), pattern-based promise detection, no charts, Save Draft, brief editing, login rate limit or chat panel.
+## Limitations
+No LLM provider yet (the interface is ready), pattern-based promise detection, no Save Draft, brief editing or login rate limit.
+
+## What I would build next
+1. LLM provider behind `TextGenerator`, with templates as fallback.
+2. Chat panel that runs the same flow, with a confirm button before every approval or launch.
+3. Integration tests against a real database, and login rate limiting.
 
 ## AI tool use
 Code was generated with Claude. I ran it locally and checked the campaign flow, audit log and advisor access by hand.
